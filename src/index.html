@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" type="module" defer></script>
+    <script src="https://kit.fontawesome.com/4a8ecd38fb.js" crossorigin="anonymous" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <title>Odin | RPS</title>
+</head>
+<body>
+    <header id="game-header">
+        <h1 class="game-title">Fire Nature Water</h1>
+        <p class="game-rules">
+            <span data-choice="fire">Fire</span> beats <span data-choice="nature">Nature</span> |
+            <span data-choice="nature">Nature</span> beats <span data-choice="water">Water</span>  |
+            <span data-choice="water">Water</span> beats <span data-choice="fire">Fire</span>
+        </p>
+    </header> 
+    <main id="game">
+        <section id="scoring-area">
+            <!-- <h3>Scoreboard</h3> -->
+            <div class="score-container">
+                <div class="score-card panel panel-color">
+                    <p class="score-label" id="player-name">Player</p>
+                    <p class="score-value" id="player-score">0</p>
+                </div>
+                <div class="score-card panel panel-color">
+                    <p class="score-label" id="computer-name">Computer</p>
+                    <p class="score-value" id="computer-score">0</p>
+                </div>
+            </div>
+        </section>
+        <section id="selection-area" class="text-center">
+            <div class="panel panel-color">
+                <h3>Choose Your Element</h3>
+                <div id="choice-container">
+                    <template id="choice-template">
+                        <button class="choice-btn">
+                            <i class="choice-icon"></i>
+                            <span class="choice-name">Fire</span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </section>
+        <section id="game-output">
+            <div class="panel panel-color">
+                <div class="enemy-area">
+                    <div class="enemy-choice">
+                        <span>Enemy's Choice</span>
+                        <div class="enemy-icon" aria-label="Waiting for enemy choice">
+                            <i class="fa-solid fa-ghost"></i>
+                        </div>
+                    </div>
+                    <div class="round-result">
+                        <p class="number">Round 0</p>
+                        <p class="winner">...</p>
+                        <p class="description">Waiting on player...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <dialog id="game-over-modal" aria-labeledby="game-over-title">
+        <div class="game-over-content text-center">
+            <h2 id="game-over-title">Game Over</h2>
+            <p id="game-winner"></p>
+            <p id="game-round-count"></p>
+            <button id="play-again">Play Again</button>
+        </div>
+    </dialog>
+</body>
+</html>

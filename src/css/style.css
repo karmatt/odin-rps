@@ -1,0 +1,233 @@
+*, *::before, *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+:root {
+    --default-gray: #5e5e5e;
+    --fire-red: #F5904F;
+    --nature-green: #9FB873;
+    --water-blue: #619DC6;
+}
+html {
+    box-sizing: border-box;
+}
+body {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    line-height: 1.4;
+}
+header {
+    padding: 0.85rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+main {
+    margin-inline: auto;
+    width: min(85%, 600px);
+}
+.game-title {
+    margin-bottom: 0.5rem;
+}
+.game-rules {
+    font-size: 0.9rem;
+
+    span {
+        color: var(--item-color);
+        font-weight: 600;
+    }
+}
+#scoring-area {
+    text-align: center;
+}
+.score-container {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.score-card {
+    display: flex;
+    border-radius: 8px;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+    max-width: 140px;
+}
+.score-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--default-gray);
+}
+.score-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+#selection-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-block: 1.8rem;
+}
+#choice-container {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 0.3rem;
+}
+.choice-btn {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 120px;
+    padding: 0.5rem;
+    gap: 6px;
+    border: none;
+    background-color: white;
+    border: 2px solid var(--default-gray);
+    border-radius: 8px;
+    color: var(--default-gray);
+    cursor: pointer;
+
+    span {
+        font-weight: 600;
+    }
+    i {
+        font-size: 1.8rem;
+    }
+}
+.choice-btn:hover {
+    border-color: var(--item-color);
+    
+    .choice-icon {
+        color: var(--item-color);
+    }
+    .choice-name {
+        color: var(--item-color);
+    }
+}
+.choice-btn:focus {
+    border-color: var(--item-color);
+    background-color: var(--item-color);
+
+    .choice-icon, .choice-name {
+        color: white;
+    }
+}
+.enemy-area {
+    border: 2px solid var(--default-gray);
+    border-radius: 8px;
+    background-color: white;
+}
+.enemy-choice {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 2px solid var(--default-gray);
+    align-items: center;
+}
+.enemy-choice span {
+    font-size: 0.8rem;
+    color: var(--default-gray);
+    margin-top: 0.3rem;
+}
+.enemy-choice i {
+    font-size: 3rem;
+    color: var(--default-gray);
+}
+.enemy-icon {
+    padding: 0.25rem;
+}
+.round-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    .number {
+        font-size: 0.85rem;
+    }
+    .winner {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    .description {
+        font-size: 0.88rem;
+    }
+}
+#game-over-modal {
+    margin: auto;
+    width: min(90%, 360px);
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    &::backdrop {
+        background: hsla(0, 0%, 0%, 0.7);
+    }
+}
+.game-over-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+#play-again {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.text-center {
+    text-align: center;
+}
+.panel {
+    padding: 0.5rem;
+    border-radius: 8px;
+}
+.panel-color {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+}
+
+@media screen and (min-width: 768px) {
+    .choice-btn {
+        padding: 1.5rem;
+        gap: 8px;
+
+        i {
+            font-size: 2.5rem;
+        }
+        span {
+            font-size: 1rem;
+        }
+    }
+    .enemy-area {
+        display: flex;
+    }
+    .enemy-choice {
+        border-right: 2px solid var(--default-gray);
+        border-bottom: none;
+        flex: 1;
+    }
+    .enemy-choice span {
+        font-size: 1.2rem;
+        margin-top: 0.8rem;
+    }
+    .enemy-choice i {
+        margin: 0.8rem 2rem;
+        font-size: 6rem;
+    }
+    .round-result {
+        align-items: start;
+        width: 100%;
+        padding: 1rem;
+
+        .number {
+            font-size: 1.8rem;
+        }
+        .winner {
+            font-size: 2.5rem;
+        }
+        .description {
+            font-size: 1.2rem;
+        }
+    }
+}
