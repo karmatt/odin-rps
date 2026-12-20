@@ -202,17 +202,23 @@ main {
     .enemy-area {
         display: flex;
     }
+    .enemy-icon {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
     .enemy-choice {
         border-right: 2px solid var(--default-gray);
         border-bottom: none;
-        flex: 1;
+        padding-inline: 1rem;
+        width: 30%;
+        gap: 8px;
     }
     .enemy-choice span {
-        font-size: 1.2rem;
         margin-top: 0.8rem;
     }
     .enemy-choice i {
-        margin: 0.8rem 2rem;
         font-size: 6rem;
     }
     .round-result {
